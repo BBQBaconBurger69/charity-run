@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Details - Charity Run</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background-color: #f9fafb;
+      color: #4a5568;
+      line-height: 1.6;
+    }
+
+    .header-image {
+      width: 100%;
+      height: 300px;
+      background-color: #e2e8f0;
+      background-image: url('gojo.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .header-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .header-content h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .header-content p {
+      font-size: 1.2rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+
+    section {
+      background-color: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #2c5282;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #e2e8f0;
+      text-align: center;
+      font-size: 1.8rem;
+    }
+
+    .receipt {
+      background: white;
+      border: 2px dashed #cbd5e0;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .receipt-header h3 {
+      color: #2d3748;
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+    }
+
+    .order-items {
+      margin-bottom: 20px;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .order-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-details {
+      flex: 1;
+    }
+
+    .item-name {
+      font-weight: bold;
+      color: #2d3748;
+      font-size: 1.1rem;
+      margin-bottom: 3px;
+    }
+
+    .item-info {
+      color: #718096;
+      font-size: 0.9rem;
+    }
+
+    .item-price {
+      text-align: right;
+    }
+
+    .quantity {
+      color: #718096;
+      font-size: 0.9rem;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #2d3748;
+      font-size: 1.1rem;
+    }
+
+    .receipt-total {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 2px solid #e2e8f0;
+      text-align: right;
+    }
+
+    .total-amount {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #2c5282;
+    }
+
+    .no-orders {
+      text-align: center;
+      padding: 40px 20px;
+      color: #718096;
+    }
+
+    .no-orders h3 {
+      color: #e53e3e;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    .no-orders p {
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 12px 30px;
+      background-color: #4299e1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.2s;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background-color: #3182ce;
+      transform: translateY(-1px);
+    }
+
+    .btn-container {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .thank-you {
+      text-align: center;
+      color: #38a169;
+      font-weight: bold;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f0fff4;
+      border-radius: 8px;
+      border: 1px solid #c6f6d5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-image">
+    <div class="header-content">
+      <h1>Order Details</h1>
+      <p>Your Merchandise Purchase History</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <section>
+      <h2>📦 Your Orders</h2>
+      <div id="order-details">
+        <p>Loading your order details...</p>
+      </div>
+      <div class="btn-container">
+        <a href="mainpage.html"><button>Back to Main Page</button></a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    async function loadOrderDetails() {
+      try {
+        const response = await fetch('get_order_details.php');
+        const data = await response.json();
+        
+        const container = document.getElementById('order-details');
+        
+        if (data.success && data.orders && data.orders.length > 0) {
+          let totalAmount = 0;
+          
+          // Calculate total amount
+          data.orders.forEach(order => {
+            const subtotal = order.quantity * order.price;
+            totalAmount += subtotal;
+          });
+          
+          // Create single order card with all items
+          const ordersHTML = `
+            <div class="receipt">
+              <div class="receipt-header">
+                <h3>Your Order</h3>
+                <p>Total Items: ${data.orders.length}</p>
+              </div>
+              
+              <div class="order-items">
+                ${data.orders.map(order => {
+                  const subtotal = order.quantity * order.price;
+                  return `
+                    <div class="order-item">
+                      <div class="item-details">
+                        <div class="item-name">${order.item}</div>
+                        <div class="item-info">${order.item_info}</div>
+                      </div>
+                      <div class="item-price">
+                        <div class="quantity">Qty: ${order.quantity}</div>
+                        <div class="price">RM ${(subtotal).toFixed(2)}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              
+              <div class="receipt-total">
+                <div class="total-amount">Grand Total: RM ${totalAmount.toFixed(2)}</div>
+              </div>
+            </div>
+            
+            <div class="thank-you">
+              Thank you for your purchase! 🎉<br>
+              <small>${data.orders.length} item${data.orders.length > 1 ? 's' : ''} purchased</small>
+            </div>
+          `;
+          
+          container.innerHTML = ordersHTML;
+          
+        } else {
+          container.innerHTML = `
+            <div class="no-orders">
+              <h3>📭 No Orders Found</h3>
+              <p>You haven't placed any merchandise orders yet.</p>
+              <a href="merchandise.html"><button>Browse Merchandise</button></a>
+            </div>
+          `;
+        }
+      } catch (error) {
+        document.getElementById('order-details').innerHTML = `
+          <div class="no-orders">
+            <h3>⚠️ Error Loading Orders</h3>
+            <p>Unable to load your order details. Please try again later.</p>
+          </div>
+        `;
+        console.error('Error:', error);
+      }
+    }
+
+    loadOrderDetails();
+  </script>
+</body>
+</html>

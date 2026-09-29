@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Charity Run</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+    
+    body {
+      background-color: #f9fafb;
+      color: #4a5568;
+      line-height: 1.6;
+    }
+    
+    /* Full-width header image */
+    .header-image {
+      width: 100%;
+      height: 300px;
+      background-color: #e2e8f0;
+      background-image: url('gojo.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .header-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+    
+    /* Form Styling */
+    form {
+      background-color: #f5f7fa;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    
+    h2 {
+      color: #2c5282;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 500;
+      color: #4a5568;
+    }
+    
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background-color: white;
+      font-size: 14px;
+    }
+    
+    select:focus, input:focus {
+      outline: none;
+      border-color: #a0bcd6;
+      box-shadow: 0 0 0 2px rgba(160, 188, 214, 0.3);
+    }
+    
+    button {
+      margin-top: 25px;
+      padding: 12px;
+      width: 100%;
+      background-color: #4299e1;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 16px;
+      transition: background-color 0.2s;
+    }
+    
+    button:hover {
+      background-color: #3182ce;
+    }
+    
+    /* Modal Styles */
+    .modal {
+      display: none; 
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.4);
+    }
+    
+    .modal-content {
+      background-color: #f5f7fa;
+      margin: 15% auto;
+      padding: 30px;
+      border: 1px solid #e2e8f0;
+      width: 300px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    
+    .modal-content button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      background-color: #4299e1;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: auto;
+    }
+    
+    .modal-content button:hover {
+      background-color: #3182ce;
+    }
+    
+    /* Warning Box */
+    .warning-box {
+      background-color: #fff5f5;
+      padding: 20px;
+      border: 1px solid #fed7d7;
+      border-radius: 8px;
+      text-align: center;
+      color: #e53e3e;
+      margin-bottom: 25px;
+    }
+    
+    small {
+      color: #718096;
+      display: block;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    
+    input[readonly] {
+      background-color: #edf2f7 !important;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Transparent Dashboard + Logout Links (Fixed Position) -->
+  <div style="position: fixed; top: 10px; left: 10px; z-index: 999;">
+    <a href="mainpage.html" style="background:none; border:none; color:transparent; text-decoration:none;">Dashboard</a>
+  </div>
+  <div style="position: fixed; top: 10px; right: 10px; z-index: 999;">
+    <a href="logout.html" style="background:none; border:none; color:transparent; text-decoration:none;">Logout</a>
+  </div>
+
+  <!-- Full-width Header Image -->
+  <div class="header-image">
+    <div class="header-content">
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Registration Form</h2>
+
+    <div id="already-registered-msg" class="warning-box" style="display: none;">
+      <h3>⚠️ You have already registered.</h3>
+      <p>If you think this is a mistake, please contact the admin.</p>
+      <a href="mainpage.html"><button>Go to Main Page</button></a>
+    </div>
+
+    <form id="registration-form" action="event_register.php" method="POST">
+      <label>Select District:</label>
+      <select id="district" name="district" onchange="fillDistrictInfo()" required>
+        <option value="">--Select--</option>
+        <option value="Sri Aman">Sri Aman</option>
+        <option value="Kuching">Kuching</option>
+        <option value="Miri">Miri</option>
+        <option value="Bintulu">Bintulu</option>
+        <option value="Sibu">Sibu</option>
+      </select>
+
+      <label>Date:</label>
+      <input type="text" id="date" name="date" readonly>
+
+      <label>Time:</label>
+      <input type="text" id="time" name="time" readonly>
+
+      <label>Location:</label>
+      <input type="text" id="location" name="location" readonly>
+
+      <label>Race Category:</label>
+      <select name="race_category" required>
+        <option value="5KM">5KM</option>
+        <option value="10KM">10KM</option>
+        <option value="20KM">20KM</option>
+        <option value="30KM">30KM</option>
+      </select>
+
+      <label>T-Shirt Size:</label>
+      <select name="tshirt_size" required>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XLL">XLL</option>
+        <option value="XLLL">XLLL</option>
+      </select>
+
+      <label>Bib Number:</label>
+      <input type="text" name="bib_number" required>
+
+      <label>Registration Fee:</label>
+      <input type="text" name="registration_fee_amount" value="30" readonly>
+
+      <small>
+        Registration fee: RM30 includes race bib & T-shirt, with RM20 donated to the charity
+      </small>
+
+      <label style="margin-top:15px;">Payment Method:</label>
+      <select name="registration_fee_status" id="registration_fee_status" required>
+        <option value="">--Select Payment Method--</option>
+        <option value="paid">Pay Online</option>
+        <option value="pending">Pay Physical</option>
+      </select>
+
+      <button type="submit">Submit Registration</button>
+    </form>
+
+    <div id="successModal" class="modal">
+      <div class="modal-content">
+        <h3>✅ Registration Successful!</h3>
+        <p>Your registration has been successfully submitted.</p>
+        <a href="mainpage.html"><button>Go to Main Page</button></a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const districtData = {
+      "Kuching": { date: "2026-04-06", time: "6:00 AM", location: "Padang Merdeka" },
+      "Miri": { date: "2026-06-01", time: "7:00 AM", location: "Miri Stadium" },
+      "Bintulu": { date: "2026-07-10", time: "6:30 AM", location: "Bintulu Esplanade" },
+      "Sibu": { date: "2025-10-27", time: "7:30 AM", location: "Sibu Town Square" },
+      "Sri Aman": { date: "2025-12-14", time: "5:30 AM", location: "Sri Aman Sports Complex" }
+    };
+
+    let countdownInterval;
+
+    function fillDistrictInfo() {
+      const district = document.getElementById("district").value;
+      const dateField = document.getElementById("date");
+      const timeField = document.getElementById("time");
+      const locationField = document.getElementById("location");
+      const countdownDisplay = document.getElementById("countdown-display");
+
+      if (districtData[district]) {
+        const { date, time, location } = districtData[district];
+        dateField.value = date;
+        timeField.value = time;
+        locationField.value = location;
+
+        const eventDateTime = new Date(`${date}T${convertTo24H(time)}`);
+        startCountdown(eventDateTime, countdownDisplay);
+      } else {
+        dateField.value = "";
+        timeField.value = "";
+        locationField.value = "";
+        clearInterval(countdownInterval);
+        if (countdownDisplay) countdownDisplay.innerHTML = "";
+      }
+    }
+
+    function startCountdown(eventDateTime, container) {
+      clearInterval(countdownInterval);
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = eventDateTime - now;
+
+        if (distance <= 0) {
+          container.innerHTML = "🏁 Event has started!";
+          clearInterval(countdownInterval);
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        container.innerHTML = `⏳ Event starts in: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+      }
+
+      updateCountdown();
+      countdownInterval = setInterval(updateCountdown, 1000);
+    }
+
+    function convertTo24H(timeStr) {
+      const [time, modifier] = timeStr.split(" ");
+      let [hours, minutes] = time.split(":");
+
+      if (modifier === "PM" && hours !== "12") {
+        hours = String(parseInt(hours) + 12);
+      }
+      if (modifier === "AM" && hours === "12") {
+        hours = "00";
+      }
+      return `${hours}:${minutes}:00`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+
+      if (params.get("success") === "1") {
+        document.getElementById("successModal").style.display = "block";
+      }
+
+      fetch('get_registration.php')
+        .then(response => response.json())
+        .then(data => {
+          if (data && Object.keys(data).length > 0) {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("success") === "1") {
+              document.getElementById("registration-form").style.display = "none";
+              document.getElementById("successModal").style.display = "block";
+            } else {
+              document.getElementById("registration-form").style.display = "none";
+              document.getElementById("already-registered-msg").style.display = "block";
+            }
+          }
+        });
+
+      const form = document.getElementById("registration-form");
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        fetch("event_register.php", {
+          method: "POST",
+          body: formData
+        })
+        .then(res => res.text())
+        .then(response => {
+          if (response.includes("success=1")) {
+            document.getElementById("successModal").style.display = "block";
+            form.style.display = "none";
+          } else {
+            alert("Registration failed. Please try again.");
+          }
+        })
+        .catch(error => {
+          console.error("Registration error:", error);
+          alert("Something went wrong.");
+        });
+      });
+    });
+  </script>
+</body>

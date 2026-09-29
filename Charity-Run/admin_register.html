@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Register</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="form-container">
+      <div class="left-panel">
+        <h2>Hi, Admin!</h2>
+        <p>Already have an account?</p>
+        <a href="admin_login.html"><button class="register-btn">Login</button></a>
+      </div>
+
+      <div class="right-panel">
+        <h2>Admin Register</h2>
+        <form id="adminRegisterForm">
+          <div class="input-group">
+            <input id="adminID" type="text" name="adminID" placeholder="Admin ID" required />
+          </div>
+          <div class="input-group">
+            <input id="fullname" type="text" name="fullname" placeholder="Full Name" required />
+          </div>
+          <div class="input-group">
+            <input id="email" type="email" name="email" placeholder="Email" required />
+          </div>
+          <div class="input-group">
+            <input id="password" type="password" name="password" placeholder="Password" required />
+          </div>
+
+          <button class="login-btn" type="submit">Register</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('adminRegisterForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const adminID = document.getElementById('adminID').value.trim();
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!adminID || !fullname || !email || !password) {
+        alert('Please fill in all the fields!');
+        return;
+      }
+
+      try {
+        const response = await fetch('admin_register.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: `adminID=${encodeURIComponent(adminID)}&fullname=${encodeURIComponent(fullname)}&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+        });
+
+        const result = await response.text();
+
+        if (result.trim() === 'success') {
+          alert("Admin registered successfully!");
+          window.location.href = "admin_login.html";
+        } else {
+          alert('Registration failed: ' + result);
+        }
+      } catch (err) {
+        alert('Error: ' + err);
+      }
+    });
+  </script>
+</body>
+</html>

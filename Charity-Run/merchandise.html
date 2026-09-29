@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Merchandise Store - Charity Run</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+    body { background-color: #f9fafb; color: #4a5568; }
+    .header-image { width:100%; height:350px; background-image:url('gojo.jpg'); background-size:cover; background-position:center; position:relative; }
+    .header-overlay { width:100%; height:100%; background: linear-gradient(135deg, rgba(66,153,225,0.8) 0%, rgba(102,126,234,0.8) 100%); display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; padding:20px; }
+    .header-overlay h1 { font-size:3rem; margin-bottom:15px; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); }
+    .header-overlay p { font-size:1.3rem; text-shadow:1px 1px 4px rgba(0,0,0,0.3); }
+    .cart-icon { position:fixed; top:30px; right:30px; background:white; padding:15px; border-radius:50%; box-shadow:0 4px 15px rgba(0,0,0,0.2); cursor:pointer; z-index:1000; transition:all 0.3s; }
+    .cart-icon:hover { transform:scale(1.1); }
+    .cart-count { position:absolute; top:-5px; right:-5px; background:#e53e3e; color:white; border-radius:50%; width:25px; height:25px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:bold; }
+    .container { max-width:1400px; margin:50px auto; padding:0 20px; }
+    .section-title { color:#2d3748; font-size:28px; margin-bottom:30px; text-align:center; padding-bottom:15px; border-bottom:3px solid #4299e1; }
+    .products-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 280px)); gap:30px; justify-content:center; margin-bottom:50px; }
+    .product-card { width:280px; background:white; border-radius:15px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1); transition:transform 0.3s; }
+    .product-card:hover { transform: translateY(-8px); box-shadow:0 8px 30px rgba(0,0,0,0.15); }
+    .product-image { width:100%; height:200px; background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); display:flex; align-items:center; justify-content:center; }
+    .product-image img { width:100%; height:100%; object-fit:cover; display:block; }
+    .product-info { padding:20px; }
+    .product-name { font-size:18px; font-weight:600; color:#2d3748; margin-bottom:8px; }
+    .product-description { font-size:13px; color:#718096; margin-bottom:12px; line-height:1.5; }
+    .product-price { font-size:22px; font-weight:bold; color:#4299e1; margin-bottom:15px; }
+    .product-options { margin-bottom:15px; }
+    .option-group { margin-bottom:12px; }
+    .option-label { font-size:13px; font-weight:600; color:#4a5568; margin-bottom:6px; display:block; }
+    .select-dropdown { width:100%; padding:8px; border:2px solid #e2e8f0; border-radius:8px; font-size:13px; background:white; cursor:pointer; transition:all 0.3s; }
+    .select-dropdown:focus { outline:none; border-color:#4299e1; }
+    .quantity-control { display:flex; align-items:center; gap:8px; }
+    .qty-btn { width:32px; height:32px; border:2px solid #4299e1; background:white; color:#4299e1; border-radius:8px; cursor:pointer; font-size:16px; font-weight:bold; transition:all 0.3s; }
+    .qty-btn:hover { background:#4299e1; color:white; }
+    .qty-input { width:50px; text-align:center; padding:6px; border:2px solid #e2e8f0; border-radius:8px; font-size:14px; font-weight:600; }
+    .add-to-cart-btn { width:100%; padding:12px; background:linear-gradient(135deg,#4299e1 0%,#667eea 100%); color:white; border:none; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.3s; }
+    .add-to-cart-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(66,153,225,0.4); }
+    .back-btn { display:inline-block; padding:14px 30px; background:#e2e8f0; color:#4a5568; text-decoration:none; border-radius:10px; font-weight:600; margin:30px auto; display:block; width:fit-content; transition:all 0.3s; }
+    .back-btn:hover { background:#cbd5e0; transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <div class="cart-icon" onclick="window.location.href='cart.html'">
+    🛒
+    <span class="cart-count" id="cartCount">0</span>
+  </div>
+
+  <div class="header-image">
+    <div class="header-overlay">
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 class="section-title">Available Products</h2>
+
+    <div class="products-grid">
+      <!-- T-Shirt -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="tshirt.jpg" alt="T-Shirt">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Official Event T-Shirt</h3>
+          <p class="product-description">Premium cotton t-shirt with official Charity Run 2025 design.</p>
+          <div class="product-price">RM 35.00</div>
+
+          <div class="product-options">
+            <div class="option-group">
+              <label class="option-label">Size:</label>
+              <select class="select-dropdown">
+                <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+              </select>
+            </div>
+
+            <div class="option-group">
+              <label class="option-label">Color:</label>
+              <select class="select-dropdown">
+                <option>Red</option><option>Blue</option><option>Green</option><option>Yellow</option><option>Black</option>
+              </select>
+            </div>
+
+            <div class="option-group">
+              <label class="option-label">Quantity:</label>
+              <div class="quantity-control">
+                <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                <input type="number" class="qty-input" value="1" min="1" max="10" readonly>
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="add-to-cart-btn" onclick="addToCart(event, 'T-Shirt', 35)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Water Bottle -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="water_bottle.jpg" alt="Water Bottle">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Reusable Water Bottle</h3>
+          <p class="product-description">Eco-friendly 750ml water bottle. BPA-free and dishwasher safe.</p>
+          <div class="product-price">RM 18.00</div>
+
+          <div class="product-options">
+            <div class="option-group">
+              <label class="option-label">Color:</label>
+              <select class="select-dropdown">
+                <option>Clear</option><option>Blue</option><option>Green</option><option>Pink</option>
+              </select>
+            </div>
+
+            <div class="option-group">
+              <label class="option-label">Quantity:</label>
+              <div class="quantity-control">
+                <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                <input type="number" class="qty-input" value="1" min="1" max="10" readonly>
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="add-to-cart-btn" onclick="addToCart(event, 'Water Bottle', 18)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Running Cap -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="running_cap.jpg" alt="Running Cap">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Running Cap</h3>
+          <p class="product-description">Lightweight cap with moisture-wicking headband.</p>
+          <div class="product-price">RM 25.00</div>
+
+          <div class="product-options">
+            <div class="option-group">
+              <label class="option-label">Color:</label>
+              <select class="select-dropdown">
+                <option>White</option><option>Black</option><option>Navy</option><option>Red</option>
+              </select>
+            </div>
+
+            <div class="option-group">
+              <label class="option-label">Quantity:</label>
+              <div class="quantity-control">
+                <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                <input type="number" class="qty-input" value="1" min="1" max="10" readonly>
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="add-to-cart-btn" onclick="addToCart(event, 'Running Cap', 25)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Event Wristband -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="wristband.jpg" alt="Wristband">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Event Wristband</h3>
+          <p class="product-description">Official event wristband. Commemorative item.</p>
+          <div class="product-price">RM 12.00</div>
+
+          <div class="product-options">
+            <div class="option-group">
+              <label class="option-label">Style:</label>
+              <select class="select-dropdown">
+                <option>Standard</option><option>Glow-in-Dark</option><option>Reflective</option>
+              </select>
+            </div>
+
+            <div class="option-group">
+              <label class="option-label">Quantity:</label>
+              <div class="quantity-control">
+                <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                <input type="number" class="qty-input" value="1" min="1" max="10" readonly>
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="add-to-cart-btn" onclick="addToCart(event, 'Wristband', 12)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Sports Towel -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="sports_towel.jpg" alt="Sports Towel">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Sports Towel</h3>
+          <p class="product-description">Quick-dry microfiber sports towel. Compact design.</p>
+          <div class="product-price">RM 22.00</div>
+
+          <div class="product-options">
+            <div class="option-group">
+              <label class="option-label">Color:</label>
+              <select class="select-dropdown">
+                <option>Blue</option><option>Green</option><option>Orange</option><option>Purple</option>
+              </select>
+            </div>
+
+            <div class="option-group">
+              <label class="option-label">Quantity:</label>
+              <div class="quantity-control">
+                <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                <input type="number" class="qty-input" value="1" min="1" max="10" readonly>
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="add-to-cart-btn" onclick="addToCart(event, 'Sports Towel', 22)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Energy Snack Pack -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="energy_pack.jpg" alt="Energy Snacks">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Energy Snack Pack</h3>
+          <p class="product-description">Assorted energy bars and gels. Pack of 5.</p>
+          <div class="product-price">RM 28.00</div>
+
+          <div class="product-options">
+            <div class="option-group">
+              <label class="option-label">Flavor Mix:</label>
+              <select class="select-dropdown">
+                <option>Mixed Berries</option><option>Chocolate</option><option>Tropical Fruits</option><option>Variety Pack</option>
+              </select>
+            </div>
+
+            <div class="option-group">
+              <label class="option-label">Quantity:</label>
+              <div class="quantity-control">
+                <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+                <input type="number" class="qty-input" value="1" min="1" max="10" readonly>
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="add-to-cart-btn" onclick="addToCart(event, 'Energy Snack Pack', 28)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <a href="mainpage.html" class="back-btn">← Back to Dashboard</a>
+  </div>
+
+  <script>
+    // When page loads: check session, then update cart count
+    window.addEventListener('DOMContentLoaded', async function () {
+      try {
+        // check server session
+        const resp = await fetch('get_session.php', { credentials: 'include' });
+        const j = await resp.json();
+
+        if (!j.user_id) {
+          alert('Please login first!');
+          window.location.href = 'login.html';
+          return;
+        }
+
+        // store for quick access (your other pages rely on this)
+        sessionStorage.setItem('user_id', j.user_id);
+
+        // load current cart count
+        await loadCartCount();
+      } catch (err) {
+        console.error('Session check/loadCartCount failed:', err);
+        alert('Session check failed. Please login again.');
+        window.location.href = 'login.html';
+      }
+    });
+
+    async function loadCartCount() {
+      try {
+        const resp = await fetch('merchandise.php', { credentials: 'include' }); // expects GET -> returns cart_items & total
+        const data = await resp.json();
+        const count = Array.isArray(data.cart_items) ? data.cart_items.reduce((s, it) => s + (parseInt(it.quantity)||0), 0) : 0;
+        document.getElementById('cartCount').textContent = count;
+        // keep global cartCount if needed later
+        window._cartCount = count;
+      } catch (err) {
+        console.error('Failed to load cart count:', err);
+      }
+    }
+
+    function changeQty(button, change) {
+      const qtyInput = button.parentElement.querySelector('.qty-input');
+      let currentValue = parseInt(qtyInput.value, 10) || 1;
+      let newValue = currentValue + change;
+      if (newValue >= 1 && newValue <= 10) qtyInput.value = newValue;
+    }
+
+    async function addToCart(e, productName, price) {
+      // e is event passed from onclick
+      const card = e.target.closest('.product-card');
+      if (!card) return;
+
+      const qtyInput = card.querySelector('.qty-input');
+      const quantity = parseInt(qtyInput.value, 10) || 1;
+
+      const selects = card.querySelectorAll('.select-dropdown');
+      let item = productName;
+      let item_info = 'Default';
+
+      selects.forEach(select => {
+        const labelEl = select.previousElementSibling;
+        const label = labelEl ? labelEl.textContent.toLowerCase() : '';
+        if (label.includes('size')) item = select.value;
+        else if (label.includes('color') || label.includes('style') || label.includes('flavor')) item_info = select.value;
+      });
+
+      const userId = sessionStorage.getItem('user_id');
+      if (!userId) {
+        alert('Please login first!');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('user_id', userId);
+      formData.append('item', item);
+      formData.append('item_info', item_info);
+      formData.append('quantity', quantity);
+      formData.append('price', price);
+
+      const btn = e.target;
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Adding...';
+
+      try {
+        const resp = await fetch('merchandise.php', {
+          method: 'POST',
+          body: formData,
+          credentials: 'include'
+        });
+
+        const data = await resp.json();
+        console.log('addToCart response:', data);
+
+        if (data.status === 'success') {
+          // update cart UI count
+          const current = parseInt(document.getElementById('cartCount').textContent, 10) || 0;
+          const newCount = current + quantity;
+          document.getElementById('cartCount').textContent = newCount;
+          window._cartCount = newCount;
+
+          btn.textContent = '✓ Added to Cart!';
+          btn.style.background = '#48bb78';
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = '';
+            btn.disabled = false;
+          }, 1800);
+        } else {
+          alert('Error: ' + (data.message || 'Unknown error'));
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }
+      } catch (err) {
+        console.error('Add to cart failed:', err);
+        alert('Failed to add to cart');
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

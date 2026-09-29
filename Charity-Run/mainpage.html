@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charity Run Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+    
+    body {
+      background-color: #f9fafb;
+      color: #4a5568;
+      line-height: 1.6;
+    }
+    
+    /* Transparent Top Navigation */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      background-color: transparent;
+    }
+    
+    .dashboard-text {
+      color: white;
+      font-weight: 500;
+      font-size: 16px;
+    }
+    
+    .logout-btn {
+      padding: 8px 20px;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid white;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+    
+    .logout-btn:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    /* Full-width header image */
+    .header-image {
+      width: 100%;
+      height: 400px;
+      background-color: #e2e8f0;
+      background-image: url('gojo.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .header-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.3);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .header-content h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+    
+    .header-content p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+    
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+    
+    .charity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+    
+    /* Updated Soft Gray Containers */
+    .charity-card {
+      background-color: #f5f7fa; /* Soft gray background */
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      padding: 22px;
+      transition: transform 0.3s ease;
+      border: 1px solid #e2e8f0;
+    }
+    
+    .charity-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    
+    .charity-card h2 {
+      color: #4a5568; /* Soft dark gray */
+      margin-top: 0;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 20px;
+    }
+    
+    .status {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #4a5568;
+    }
+    
+    .btn {
+      padding: 9px 18px;
+      background-color: #4299e1;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      margin-right: 8px;
+      margin-top: 8px;
+      font-size: 14px;
+      transition: background-color 0.2s;
+    }
+    
+    .btn:hover {
+      background-color: #3182ce;
+    }
+    
+    .download-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .download-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .download-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .download-list a {
+      color: #4299e1;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    
+    .download-list a:hover {
+      text-decoration: underline;
+    }
+    
+    .merchandise-img {
+      width: 140px;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    
+    .countdown {
+      font-size: 16px;
+      font-weight: bold;
+      color: #4a5568;
+      margin: 8px 0;
+    }
+    
+    @media (max-width: 768px) {
+      .charity-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .header-content h1 {
+        font-size: 2rem;
+      }
+      
+      .header-content p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Transparent Top Navigation -->
+  <nav class="top-nav">
+    <div class="dashboard-text">Dashboard</div>
+    <button class="logout-btn" onclick="window.location.href='logout.php'">Logout</button>
+  </nav>
+
+  <!-- Full-width Header Image -->
+  <div class="header-image">
+    <div class="header-content">
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="charity-grid">
+      <!-- My Registration Status -->
+      <div class="charity-card">
+        <h2>📋 My Registration Status</h2>
+        <div id="registration-status">
+          <p>Loading your registration info...</p>
+        </div>
+        <a href="event.html" class="btn">Register</a>
+      </div>
+
+      <!-- My Donation Info -->
+      <div class="charity-card">
+        <h2>💳 My Donation Info</h2>
+        <div id="donation-status">
+          <p>Loading your donation info...</p>
+        </div>
+        <a href="donation.html" class="btn">Make a Donation</a>
+      </div>
+
+      <!-- Download Section -->
+      <div class="charity-card">
+        <h2>📁 Download Section</h2>
+        <ul class="download-list">
+          <li>✅ <a href="generate_eticket.php">e-Ticket / QR Code</a></li>
+          <li>✅ <a href="race_kit_info.php">Race Kit Info</a></li>
+          <li>✅ <a href="safety_guidelines.php">Safety Guidelines PDF</a></li>
+        </ul>
+      </div>
+
+     <!-- Merchandise Section -->
+<div class="charity-card">
+  <h2>👕 Merchandise</h2>
+
+  <div id="merchandise-details">
+
+    <p>Shop with purpose — every purchase directly supports our charity efforts and helps bring positive change to the community!</p>
+  </div>
+
+  <!-- Buttons for merchandise actions -->
+  <div style="display: flex; gap: 10px; margin-top: 15px;">
+    <!-- Button to order extra items -->
+    <a href="merchandise.html">
+      <button class="btn">Order Extra Items</button>
+    </a>
+    
+    <a href="order_detail.html">
+      <button class="btn">Order Detail</button>
+    </a>
+  </div>
+</div>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const statusDiv = document.getElementById('registration-status');
+
+      const districtDates = {
+        "Kuching": "2026-04-06T06:00:00",
+        "Miri": "2026-06-01T07:00:00",
+        "Bintulu": "2026-07-10T06:30:00",
+        "Sibu": "2025-10-27T07:30:00",
+        "Sri Aman": "2025-12-14T05:30:00"
+      };
+
+      // Fetch registration status
+      fetch('get_registration.php')
+        .then(response => response.json())
+        .then(data => {
+          if (data && Object.keys(data).length > 0 && !data.error) {
+            statusDiv.innerHTML = `
+              <div class="status">✅ Registered</div>
+              <p><strong>Race Category:</strong> ${data.race_category}</p>
+              <p><strong>District:</strong> ${data.district}</p>
+            `;
+
+            // Add countdown only if district is valid
+            if (districtDates[data.district]) {
+              const eventDate = new Date(districtDates[data.district]);
+              const countdownContainer = document.createElement('div');
+              countdownContainer.style.marginTop = '15px';
+              countdownContainer.innerHTML = `
+                <p><strong>Event Date:</strong> ${eventDate.toDateString()}</p>
+                <div id="countdown" class="countdown">Loading...</div>
+              `;
+              statusDiv.appendChild(countdownContainer);
+
+              function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = eventDate.getTime() - now;
+                const countdownEl = document.getElementById("countdown");
+
+                if (!countdownEl) return;
+
+                if (distance <= 0) {
+                  countdownEl.innerHTML = "🏁 Event has started!";
+                  return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownEl.innerHTML = `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s`;
+              }
+
+              updateCountdown();
+              setInterval(updateCountdown, 1000);
+            }
+
+          } else {
+            statusDiv.innerHTML = `
+              <div class="status">❌ No Registration Yet</div>
+              <p>Please click the "Register" button above to register for the run.</p>
+            `;
+          }
+        })
+        .catch(error => {
+          statusDiv.innerHTML = `
+            <div class="status">⚠️ Error loading registration info</div>
+          `;
+          console.error('Error:', error);
+        });
+
+      // Add "View Event Detail" button next to "Register"
+      const registerButton = document.querySelector('a[href="event.html"]');
+      if (registerButton) {
+        const viewButton = document.createElement('a');
+        viewButton.href = 'event_detail.html';
+        viewButton.innerHTML = '<button class="btn" style="margin-left: 8px;">View Event Detail</button>';
+        registerButton.after(viewButton);
+      }
+
+      // Donation status fetch
+      fetch('donation.php')
+        .then(response => response.json())
+        .then(data => {
+          const donationDiv = document.getElementById('donation-status');
+
+          const paymentStatus = data?.payment_status || 'No Donation Yet';
+          const donationAmount = data?.donation_amount ? `RM${parseFloat(data.donation_amount).toFixed(2)}` : 'RM0.00';
+
+          if (data && Object.keys(data).length > 0 && !data.error) {
+            donationDiv.innerHTML = `
+              <p><strong>Donation Status:</strong> ${paymentStatus}</p>
+              <p><strong>Donation Amount:</strong> ${donationAmount}</p>
+            `;
+          } else {
+            donationDiv.innerHTML = `
+              <p><strong>Donation Status:</strong> ${paymentStatus}</p>
+              <p>Please click the "Make a Donation" button below to proceed.</p>
+            `;
+          }
+        })
+        .catch(error => {
+          document.getElementById('donation-status').innerHTML = `
+            <div class="status">⚠️ Error loading donation info</div>
+          `;
+          console.error('Error:', error);
+        });
+    });
+
+    // Countdown timer
+    const eventDate = new Date("August 25, 2025 07:00:00").getTime();
+    const countdown = document.getElementById("countdown");
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        if (countdown) {
+          countdown.innerHTML = "🏁 The event has started!";
+        }
+      } else {
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        if (countdown) {
+          countdown.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

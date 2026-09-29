@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    .or {
+      text-align: center;
+      color: #888;
+      margin-top: 30px;
+    }
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+    .social-icons a {
+      font-size: 24px;
+      color: #333;
+      transition: 0.3s ease;
+    }
+    .social-icons a:hover {
+      color: #007bff;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #5e7ce2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .register-btn {
+      display: inline-block;
+      width: 50%;
+      padding: 10px;
+      background-color: white;
+      color: #0056b3;
+      border: none;
+      border-radius: 5px;
+      font-size: 15px;
+      margin-top: 1px;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .register-btn:hover {
+      background-color: #0056b3;
+      color: white;
+    }
+
+    .forgot {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      font-size: 14px;
+      color: #555;
+      text-decoration: none;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 35px 10px 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .input-group i {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+    }
+
+    .admin-link {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      text-decoration: underline;
+      color: #0056b3;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .form-container {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-container">
+      
+      <a href="admin_login.html" class="admin-link">Admin</a>
+
+      <div class="left-panel">
+        <h2>Hello, Welcome!</h2>
+        <p>Don't have an account?</p>
+        <a href="index.html" class="register-btn" style="text-decoration: none;">Register</a>
+      </div>
+
+      <div class="right-panel">
+        <h2>Login</h2>
+        <form id="loginFormUnique">
+          <div class="input-group">
+            <input id="usernameUnique" type="text" placeholder="Username" required autocomplete="username" />
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="input-group">
+            <input id="passwordUnique" type="password" placeholder="Password" required autocomplete="current-password" />
+            <i class="fas fa-lock"></i>
+          </div>
+          <a href="#" class="forgot">Forgot your password?</a>
+          <button class="login-btn" type="submit">Login</button>
+        </form>
+
+        <p class="or">Follow Our Social Media</p>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram" style="width: 24px; height: 24px;">
+          </a>
+          <a href="https://www.tiktok.com/" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok" style="width: 24px; height: 24px;">
+          </a>
+          <a href="https://www.facebook.com/" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/1384/1384053.png" alt="Facebook" style="width: 24px; height: 24px;">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THIS MUST BE THE ONLY SCRIPT TAG IN THE FILE -->
+  <script>
+  (function() {
+    'use strict';
+    
+    console.log('Login script loaded');
+    
+    const form = document.getElementById("loginFormUnique");
+    
+    if (!form) {
+      console.error('Form not found!');
+      return;
+    }
+    
+    form.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      console.log('Form submitted');
+      
+      const username = document.getElementById("usernameUnique").value.trim();
+      const password = document.getElementById("passwordUnique").value.trim();
+
+      if (!username || !password) {
+        alert("Please enter both username and password.");
+        return;
+      }
+
+      console.log('Attempting login for:', username);
+
+      try {
+        const res = await fetch("login.php", {
+          method: "POST",
+          credentials: 'same-origin',
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+        });
+
+        console.log('Response status:', res.status);
+        const text = await res.text();
+        console.log('Raw response:', text);
+        
+        const result = JSON.parse(text);
+        console.log('Parsed result:', result);
+        
+        if (result.status === "success") {
+          sessionStorage.setItem('user_id', result.user_id);
+          console.log('Redirecting to mainpage...');
+          window.location.href = "mainpage.html";
+        } else {
+          alert(result.message || 'Login failed');
+        }
+      } catch (err) {
+        console.error('Login error:', err);
+        alert("Login failed: " + err.message);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
